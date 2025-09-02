@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Healthcare Herbal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Welcome Page -->
+  <div id="welcome" class="page active">
+    <h1>Selamat Datang</h1>
+    <button onclick="nextPage('pasien')">Periksa</button>
+  </div>
+
+  <!-- Input Pasien -->
+  <div id="pasien" class="page">
+    <button class="back-btn" onclick="goBack('welcome')">←</button>
+    <h2>Data Pasien</h2>
+    <input type="text" id="nama" placeholder="Nama">
+    <input type="number" id="umur" placeholder="Umur">
+    <button onclick="submitPasien()">Selanjutnya</button>
+  </div>
+
+  <!-- Keluhan -->
+  <div id="keluhan" class="page">
+    <button class="back-btn" onclick="goBack('pasien')">←</button>
+    <h2>Pilih Keluhan</h2>
+    <div class="options">
+      <div class="option" onclick="toggleKeluhan(this, 'Demam')">Demam</div>
+      <div class="option" onclick="toggleKeluhan(this, 'Pilek')">Pilek</div>
+      <div class="option" onclick="toggleKeluhan(this, 'Pusing')">Pusing</div>
+      <div class="option" onclick="toggleKeluhan(this, 'Diare')">Diare</div>
+    </div>
+    <button onclick="submitKeluhan()">Selanjutnya</button>
+  </div>
+
+  <!-- Diagnosis -->
+  <div id="diagnosis" class="page">
+    <button class="back-btn" onclick="goBack('keluhan')">←</button>
+    <h2>Diagnosis</h2>
+    <p id="diagnosisText"></p>
+    <div class="loading">Menganalisis diagnosis...</div>
+  </div>
+
+  <!-- Rekomendasi Tanaman -->
+  <div id="tanaman" class="page">
+    <button class="back-btn" onclick="goBack('diagnosis')">←</button>
+    <h2>Rekomendasi Tanaman</h2>
+    <div class="options">
+      <div class="option" onclick="selectTanaman(this, 'Jahe')">
+        <strong>Jahe</strong>
+        <small>Baik untuk demam dan pilek</small>
+      </div>
+      <div class="option" onclick="selectTanaman(this, 'Kunyit')">
+        <strong>Kunyit</strong>
+        <small>Anti-inflamasi dan pencernaan</small>
+      </div>
+      <div class="option" onclick="selectTanaman(this, 'Temulawak')">
+        <strong>Temulawak</strong>
+        <small>Meningkatkan daya tahan tubuh</small>
+      </div>
+    </div>
+    <button id="pilihTanamanBtn" onclick="submitTanaman()" disabled>Pilih Tanaman Ini</button>
+  </div>
+
+  <!-- Aturan Minum -->
+  <div id="aturan" class="page">
+    <button class="back-btn" onclick="goBack('tanaman')">←</button>
+    <h2>Cara Pengolahan & Aturan Minum</h2>
+    <div class="info-card">
+      <p id="aturanText">Rebus tanaman yang dipilih dengan air secukupnya, minum 2 kali sehari.</p>
+    </div>
+    
+    <!-- Loading indicator -->
+    <div id="saveLoading" class="loading hidden">
+      <p>💾 Menyimpan data...</p>
+    </div>
+    
+    <!-- Success indicator -->
+    <div id="saveSuccess" class="success hidden">
+      <p>✅ Data berhasil disimpan!</p>
+    </div>
+    
+    <button id="selesaiBtn" onclick="submitSemuaData()">Simpan & Selesai</button>
+  </div>
+
+  <!-- Final Page -->
+  <div id="final" class="page">
+    <h2>Terima Kasih</h2>
+    <p>Semoga cepat sembuh ya 😊</p>
+    <div class="summary">
+      <h3>Ringkasan:</h3>
+      <div id="summaryContent"></div>
+    </div>
+    <small>Halaman akan kembali ke awal dalam <span id="countdown">10</span> detik</small>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
